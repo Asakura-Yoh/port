@@ -1,266 +1,45 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Showreel</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background-image: url('images/background9.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-    }
-
-    .avatar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 40%;
-      height: auto;
-      z-index: 1000;
-    }
-
-    .selector-wrapper {
-      position: fixed;
-      left: 50px;
-      width: 20%;
-      z-index: 1000;
-      opacity: 0;
-      transform: translateX(-100%);
-      transition: opacity 0.3s ease;
-    }
-
-    .selector-wrapper.animate {
-      animation: slideInLeft 0.6s ease-out forwards;
-    }
-
-    @keyframes slideInLeft {
-      from {
-        transform: translateX(-100%);
-        opacity: 0;
-      }
-      to {
-        transform: translateX(0);
-        opacity: 1;
-      }
-    }
-
-    .selector {
-      width: 100%;
-      display: block;
-    }
-
-    .selector-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      transform-origin: top left;
-      pointer-events: none;
-    }
-
-    .selector-title {
-      position: absolute;
-      top: 23px;
-      left: 90px;
-      font-size: 26px;
-      font-weight: bold;
-      color: #fff;
-    }
-
-    .selector-option {
-      position: absolute;
-      font-size: 26px;
-      font-weight: bold;
-      color: #fff;
-      cursor: pointer;
-      pointer-events: auto;
-      white-space: nowrap;
-    }
-
-    .selector-option:hover {
-      color: #ffd700;
-    }
-
-    .option-a { top: 85px; left: 50px; }
-    .option-b { top: 132.5px; left: 50px; }
-    .option-c { top: 180px; left: 50px; }
-    .option-d { top: 227.5px; left: 50px; }
-    .option-e { top: 275px; left: 50px; }
-
-    .menu-container {
-      position: fixed;
-      top: 30px;
-      right: 10px;
-      width: 60%;
-      z-index: 1000;
-      opacity: 0;
-      transform: translateY(-100%);
-      transition: opacity 0.3s ease;
-    }
-
-    .menu-container.animate {
-      animation: slideDown 0.6s ease-out forwards;
-    }
-
-    @keyframes slideDown {
-      from {
-        transform: translateY(-100%);
-        opacity: 0;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-
-    .menu {
-      width: 100%;
-      display: block;
-    }
-
-    .menu-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      transform-origin: top left;
-      pointer-events: none;
-    }
-
-    .menu-text {
-      position: absolute;
-      font-size: 34px;
-      font-weight: bold;
-      color: #fff;
-      cursor: pointer;
-      pointer-events: auto;
-      text-shadow: 1px 1px 2px #000;
-    }
-
-    .menu-text:hover {
-      color: #ffd700;
-    }
-
-    .menu-showreel { top: 5px; left: 40px; }
-    .menu-resume   { top: 5px; left: 245px; }
-    .menu-contact  { top: 5px; left: 425px; }
-
-    #player-container {
-      position: fixed;
-      right: 0;
-      width: 70%;
-      height: 500px;
-      z-index: 999;
-      background-color: transparent;
-    }
-  </style>
-
-  <link rel="stylesheet" href="https://unpkg.com/@esotericsoftware/spine-player@4.2.*/dist/spine-player.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linh Tran | 2D Animator &amp; VFX Artist</title>
+<meta name="description" content="Spine 2D animation and game VFX portfolio of Linh Tran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@esotericsoftware/spine-player@4.2.120/dist/spine-player.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <img src="images/ava.png" alt="Avatar" class="avatar" id="avatar">
-
-  <div class="selector-wrapper" id="selector-wrapper">
-    <img src="images/selector.png" alt="Selector" class="selector" id="selector">
-    <div class="selector-overlay" id="selector-overlay">
-      <div class="selector-title">Character</div>
-      <div class="selector-option option-a" onclick="loadSpinePlayer('https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/hilde.json', 'https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/hilde.atlas', 'SKILL1')">Hilde</div>
-      <div class="selector-option option-b" onclick="loadSpinePlayer('https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/jake.json', 'https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/jake.atlas', 'SKILL1')">Jake</div>
-      <div class="selector-option option-c" onclick="loadSpinePlayer('https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/horse.json', 'https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/horse.atlas', 'SKILL1')">Horse Knight</div>
-      <div class="selector-option option-d" onclick="loadSpinePlayer('https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/king.json', 'https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/king.atlas', 'SKILL1')">Boss Exiler</div>
-      <div class="selector-option option-e" onclick="loadSpinePlayer('https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/knight.json', 'https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/knight.atlas', 'SKILL1')">Boss Knight</div>
-    </div>
-  </div>
-
-  <div class="menu-container" id="menu-container">
-    <img src="images/menu.png" alt="Menu" class="menu" id="menu">
-    <div class="menu-overlay" id="menu-overlay">
-      <div class="menu-text menu-showreel" onclick="window.location.href='index.html'">Showreel</div>
-      <div class="menu-text menu-resume" onclick="window.location.href='resume.html'">Resume</div>
-      <div class="menu-text menu-contact" onclick="window.location.href='contact.html'">Contact</div>
-    </div>
-  </div>
-
-  <div id="player-container"></div>
-
-  <script src="https://unpkg.com/@esotericsoftware/spine-player@4.2.*/dist/iife/spine-player.js"></script>
-
-  <script>
-    function updatePositions() {
-      const avatar = document.getElementById('avatar');
-      const selectorWrapper = document.getElementById('selector-wrapper');
-      const selector = document.getElementById('selector');
-      const selectorOverlay = document.getElementById('selector-overlay');
-      const player = document.getElementById('player-container');
-
-      function setPosition() {
-        const avatarHeight = avatar.offsetHeight;
-        const offset = avatarHeight + 30;
-        const offset2 = avatarHeight + 10;
-
-        selectorWrapper.style.top = offset + 'px';
-        player.style.top = offset2 + 'px';
-
-        const baseWidth = selector.offsetWidth || window.innerWidth * 0.2;
-        const scale = baseWidth / 300;
-        selectorOverlay.style.transform = `scale(${scale})`;
-
-        // ✨ Kích hoạt hiệu ứng trượt selector
-        selectorWrapper.classList.add('animate');
-      }
-
-      if (avatar.complete) {
-        setPosition();
-      } else {
-        avatar.onload = setPosition;
-      }
-    }
-
-    function updateMenuOverlayScale() {
-      const menu = document.getElementById('menu');
-      const overlay = document.getElementById('menu-overlay');
-
-      const baseWidth = menu.offsetWidth || window.innerWidth * 0.6;
-      const scale = baseWidth / 600;
-      overlay.style.transform = `scale(${scale})`;
-    }
-
-    function loadSpinePlayer(jsonUrl, atlasUrl, animationName) {
-      const container = document.getElementById('player-container');
-      container.innerHTML = '';
-      new spine.SpinePlayer(container, {
-        showControls: true,
-        skeleton: jsonUrl,
-        atlas: atlasUrl,
-        animation: animationName,
-        alpha: true,
-        backgroundColor: "#00000000"
-      });
-    }
-
-    window.addEventListener('load', () => {
-      updatePositions();
-      updateMenuOverlayScale();
-      loadSpinePlayer(
-        'https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/hilde.json',
-        'https://raw.githubusercontent.com/Asakura-Yoh/port/main/spines/hilde.atlas',
-        'ASTAND'
-      );
-
-      // ✨ Kích hoạt hiệu ứng trượt menu
-      document.getElementById('menu-container').classList.add('animate');
-    });
-
-    window.addEventListener('resize', () => {
-      updatePositions();
-      updateMenuOverlayScale();
-    });
-  </script>
+<header>
+<a href="index.html" class="brand"><img src="images/ava.png" alt="Yoh-imator, 2D Game Animator and VFX Artist" width="1016" height="311"></a>
+<nav><a href="index.html" aria-current="page">Showreel</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<h1 hidden>Linh Tran, 2D Animator and VFX Artist</h1>
+<div class="grid showreel">
+<section class="card warm"><h2>Character</h2><div class="picker"><button type="button" data-id="hilde" aria-pressed="true">Hilde</button><button type="button" data-id="jake" aria-pressed="false">Jake</button><button type="button" data-id="horse" aria-pressed="false">Horse Knight</button><button type="button" data-id="king" aria-pressed="false">Boss Exiler</button><button type="button" data-id="knight" aria-pressed="false">Boss Knight</button></div></section>
+<section class="stage" aria-label="Spine animation player"><div id="player"></div><p id="status" role="status"></p></section>
+</div>
+</main>
+<script src="https://unpkg.com/@esotericsoftware/spine-player@4.2.120/dist/iife/spine-player.js"></script>
+<script>
+const box=document.getElementById('player'),status=document.getElementById('status');
+let current;
+function load(id,anim){
+  if(!window.spine){status.textContent="The animation player couldn't load. Refresh to try again.";return}
+  if(current)current.dispose();
+  box.innerHTML='';status.textContent='Loading animation…';
+  const el=document.createElement('div');el.style.cssText='width:100%;height:100%';box.appendChild(el);
+  current=new spine.SpinePlayer(el,{skeleton:`spines/${id}.json`,atlas:`spines/${id}.atlas`,animation:anim,
+    alpha:true,backgroundColor:'#00000000',showControls:true,
+    success:()=>status.textContent='',error:()=>status.textContent="This animation couldn't load. Try another character."});
+}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  load(b.dataset.id,'SKILL1');
+});
+load('hilde','ASTAND');
+</script>
 </body>
 </html>

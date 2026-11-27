@@ -1,187 +1,66 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Resume</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: sans-serif;
-      min-height: 110vh;
-      overflow-x: hidden;
-      overflow-y: auto;
-      background-image: url('images/background9.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-    }
-
-    .avatar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 40%;
-      height: auto;
-      z-index: 1000;
-    }
-
-    .board-image {
-      position: absolute;
-      top: 15vh;
-      right: 0;
-      width: 75%;
-      height: auto;
-      z-index: 999;
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 1s ease, transform 1s ease;
-    }
-
-    .board-image.animate {
-      animation: fadeInScale 1.2s ease-out forwards;
-    }
-
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .selector-wrapper {
-      position: fixed;
-      left: 50px;
-      width: 25%;
-      z-index: 1000;
-      opacity: 0;
-      transform: translateX(-100%);
-      transition: opacity 0.3s ease;
-    }
-
-    .selector-wrapper.animate {
-      animation: slideInLeft 0.6s ease-out forwards;
-    }
-
-    @keyframes slideInLeft {
-      from { transform: translateX(-100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-
-    .selector {
-      width: 100%;
-      display: block;
-    }
-
-    .menu-container {
-      position: fixed;
-      top: 30px;
-      right: 10px;
-      width: 60%;
-      z-index: 1000;
-      opacity: 0;
-      transform: translateY(-100%);
-      transition: opacity 0.3s ease;
-    }
-
-    .menu-container.animate {
-      animation: slideDown 0.6s ease-out forwards;
-    }
-
-    @keyframes slideDown {
-      from { transform: translateY(-100%); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .menu {
-      width: 100%;
-      display: block;
-    }
-
-    .menu-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      transform-origin: top left;
-      pointer-events: none;
-    }
-
-    .menu-text {
-      position: absolute;
-      font-size: 34px;
-      font-weight: bold;
-      color: #fff;
-      cursor: pointer;
-      pointer-events: auto;
-      text-shadow: 1px 1px 2px #000;
-    }
-
-    .menu-text:hover {
-      color: #ffd700;
-    }
-
-    .menu-showreel { top: 5px; left: 40px; }
-    .menu-resume   { top: 5px; left: 245px; }
-    .menu-contact  { top: 5px; left: 425px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume | Linh Tran</title>
+<meta name="description" content="Experience and skills of Linh Tran, 2D Animator and VFX Artist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header>
+<a href="index.html" class="brand"><img src="images/ava.png" alt="Yoh-imator, 2D Game Animator and VFX Artist" width="1016" height="311"></a>
+<details class="cv">
+<summary>Download CV</summary>
+<div>
+<a href="Linh_Tran_Resume.pdf" download>CV – A4</a>
+<a href="Linh_Tran_Resume_Game.pdf" download>CV – Game Edition</a>
+</div>
+</details>
+<nav><a href="index.html">Showreel</a><a href="resume.html" aria-current="page">Resume</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<div class="grid resume">
+<div class="stack">
+<section class="card warm"><h2>Summary</h2><div>
+<p>2D Animator &amp; VFX Artist with 4+ years of experience in game development, creating Spine 2D animations and game VFX with Unity Particle System and After Effects. I work closely with developers, artists and game designers, and have led an animation team while optimizing assets for performance. A fast self-learner, I use and build tools and workflows that cut repetitive work.</p></div></section>
+<section class="card"><h2>Skills</h2><div><dl>
+<dt>Animation</dt><dd>Spine 2D, Live2D, Blender</dd>
+<dt>VFX</dt><dd>Unity Particle System, After Effects, Shader Graph, Photoshop</dd>
+<dt>Engine and tools</dt><dd>Unity, GitHub</dd>
+<dt>Leadership</dt><dd>Team coordination, task planning, workflows and guidelines</dd>
+<dt>Education</dt><dd>FPT Arena Multimedia</dd>
+<dt>Languages</dt><dd>English</dd></dl></div></section>
+</div>
+<div class="stack">
+<h1>Experience</h1>
+<div class="two"><article class="card "><h2>Freelance</h2><div><p class="when">Animator &amp; Team Coordinator · Aug 2025 – Present</p><ul><li>Source projects and coordinate a team of artists and animators</li><li>Plan, assign and track tasks across the team</li></ul></div></article><article class="card "><h2>ARDEA</h2><div><p class="when">Senior · Jun 2024 – Jul 2025</p><ul><li>Led the animation team, working closely with developers, artists and game designers</li><li>Optimized animations, VFX and assets to balance visual quality with small file sizes</li><li>Standardized input/output processes and built a file storage system</li></ul></div></article><article class="card "><h2>OneChain</h2><div><p class="when">Junior · Jun 2023 – May 2024</p><ul><li>Worked with developers to improve visual quality, performance and file size</li><li>Created game VFX using After Effects, Unity Shader Graph, Particle System and Photoshop</li><li>Built guidelines, workflows, checklists and task lists for the animation team</li></ul></div></article><div class="stack"><article class="card "><h2>AmbitionVN</h2><div><p class="when">Fresher · Dec 2022 – May 2023</p><ul><li>Prepared assets for animation</li><li>Developed skills in Live2D, animation principles and digital drawing</li></ul></div></article><article class="card "><h2>Melysoft</h2><div><p class="when">Fresher · Jun 2022 – Nov 2022</p><ul><li>Repaired 3D assets and repainted 2D textures for Unity</li><li>Created and animated 3D assets in Blender for Unity</li></ul></div></article></div></div>
+<article class="card "><h2>Workflow tools</h2><div><ul><li><strong>Spine2D Node Editor (in development):</strong> a Windows desktop app for processing Spine 4.2 export files through a node-based workflow</li><li class="sub">Atlas unpacking and repacking, batch renaming and component extraction</li><li class="sub">Auto mesh generation, 2D-to-2D animation retargeting, key smoothing, animation looping, physics baking and skeleton preview</li><li><strong>Other Spine tools:</strong> auto mesh, batch unpack, and window layout and hotkey profile manager</li></ul></div></article>
+</div></div>
+</main>
 
-  <img src="images/ava.png" alt="Avatar" class="avatar" id="avatar">
-  <img src="images/timeline.png" alt="Board Image" class="board-image" id="board-image">
-
-  <!-- Selector chính bên trái, không có text phủ -->
-  <div class="selector-wrapper" id="selector-wrapper">
-    <img src="images/aboutme.png" alt="Selector" class="selector" id="selector">
-  </div>
-
-  <!-- Menu điều hướng -->
-  <div class="menu-container" id="menu-container">
-    <img src="images/menu.png" alt="Menu" class="menu" id="menu">
-    <div class="menu-overlay" id="menu-overlay">
-      <div class="menu-text menu-showreel" onclick="window.location.href='index.html'">Showreel</div>
-      <div class="menu-text menu-resume" onclick="window.location.href='resume.html'">Resume</div>
-      <div class="menu-text menu-contact" onclick="window.location.href='contact.html'">Contact</div>
-    </div>
-  </div>
-
-  <script>
-    function updatePositions() {
-      const avatar = document.getElementById('avatar');
-      const selectorWrapper = document.getElementById('selector-wrapper');
-      const selector = document.getElementById('selector');
-
-      function setPosition() {
-        const avatarHeight = avatar.offsetHeight;
-        selectorWrapper.style.top = (avatarHeight + 30) + 'px';
-        selectorWrapper.classList.add('animate');
-      }
-
-      if (avatar.complete) {
-        setPosition();
-      } else {
-        avatar.onload = setPosition;
-      }
-    }
-
-    function updateMenuOverlayScale() {
-      const menu = document.getElementById('menu');
-      const overlay = document.getElementById('menu-overlay');
-      const baseWidth = menu.offsetWidth || window.innerWidth * 0.6;
-      const scale = baseWidth / 600;
-      overlay.style.transform = `scale(${scale})`;
-    }
-
-    window.addEventListener('load', () => {
-      updatePositions();
-      updateMenuOverlayScale();
-      document.getElementById('menu-container').classList.add('animate');
-      document.getElementById('board-image').classList.add('animate');
-    });
-
-    window.addEventListener('resize', () => {
-      updatePositions();
-      updateMenuOverlayScale();
-    });
-  </script>
+<script>
+// Desktop only: shrink slightly when the window is too short to show the whole page.
+function fit(){
+  const b=document.body;b.style.zoom=1;b.style.minHeight='0';
+  if(innerWidth<=860)return;
+  let z=1;
+  for(let i=0;i<4;i++){
+    const h=b.getBoundingClientRect().height;
+    if(h<=innerHeight)break;
+    z=Math.max(.75,z*innerHeight/h-.002);b.style.zoom=z;
+  }
+}
+addEventListener('load',fit);addEventListener('resize',fit);
+document.fonts.ready.then(fit);
+</script>
+<script>
+// Close the download menu after a choice, an outside click or Escape.
+const cv=document.querySelector('.cv');
+addEventListener('click',e=>{if(!cv.contains(e.target)||e.target.closest('a'))cv.open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape')cv.open=false});
+</script>
 </body>
 </html>
